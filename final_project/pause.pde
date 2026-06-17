@@ -1,4 +1,5 @@
 void pause () {
+  theme.pause();
  background(255);
  fill(255,0,0);
  textSize(200);
@@ -7,4 +8,5 @@ void pause () {
 
 void pauseClicks() {
   mode = GAME;
+  theme.play();
 }

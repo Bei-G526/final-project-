@@ -1,6 +1,16 @@
 // final project
 // 2 player game
 //doge ball 
+import ddf.minim.*;
+import ddf.minim.analysis.*;
+import ddf.minim.effects.*;
+import ddf.minim.signals.*;
+import ddf.minim.spi.*;
+import ddf.minim.ugens.*;
+
+// sound variables
+Minim minim;
+AudioPlayer theme, success, failure;
 
 //mode framework
 int mode;
@@ -10,14 +20,13 @@ final int PAUSE = 3;
 final int GAMEOVER = 4; 
 
 float leftx, lefty, leftd, rightx, righty, rightd; 
-//float ballx, bally, balld; 
 float vx,vy;
-boolean AI; 
 
 int leftscore, rightscore ; 
 boolean akey, dkey, leftkey, rightkey;
 
 int n ; 
+//float ballx, bally, balld;
 float [] ballx;
 float [] bally;
 float [] speed;
@@ -37,17 +46,23 @@ void setup () {
   rightd = 100; 
   
   //initialize balls 
-  n = 10; 
+  n = 5; 
   ballx = new float [n];
   bally = new float [n];
   speed = new float [n];
   
+  
+//  for (int i=0 ; i<n ; i++) {
+  //  ballx[i] = random(width);
+    //bally[i] = random(-500,0);
+    //speed[i] = random(3,7);
+  //}
   int i = 0;
   while (i<n) {
     ballx[i] = random(width);
     bally[i] = random(-500,0);
     speed [i] = random(3,7);
-    i++;
+    i=i+1;
   }
 
   //ballx = width/2;
@@ -61,6 +76,13 @@ void setup () {
   
   // initialize keyboards 
   akey = dkey = leftkey = rightkey = false;
+  
+    // minim
+  minim = new Minim(this);
+  theme = minim.loadFile("MUSIC.mp3");
+  success = minim.loadFile("SUCCESS.wav");
+  failure = minim.loadFile("FAILURE.wav");
+  
   
 }
 

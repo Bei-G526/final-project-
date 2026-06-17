@@ -7,9 +7,8 @@ void game () {
   text("rightscore:" + rightscore, 540,730);
   
   //ball 
-  int i = 0;
-  while (i<n) {
-    circle(ballx[i],bally[i],20);
+  for (int i = 0; i<n; i++){
+   circle(ballx[i],bally[i],20);
     bally[i] = bally[i] + speed [i];
     
     if (bally[i] > height){
@@ -19,9 +18,21 @@ void game () {
     
     if (dist(ballx[i] , bally[i],rightx,righty)<50){
       leftscore++;
+      ballx[i] = random(width);
+      bally[i] = 0;
+       failure.rewind();
+    failure.play();
+      if (leftscore == 3) mode = GAMEOVER;
+    
     }
     if (dist(ballx[i] , bally [i], leftx,lefty)<50){
       rightscore++;
+      ballx[i] = random(width);
+      bally[i] = 0;
+       failure.rewind();
+    failure.play();
+      if (rightscore == 3) mode = GAMEOVER;
+
     }
   }
     
@@ -39,10 +50,10 @@ void game () {
   if (akey == true) leftx = leftx - 5; 
   if (dkey == true) leftx = leftx+5; 
   
-  if (AI == false) {
+ // if (AI == false) {
     if (leftkey == true) rightx = rightx -5;
     if (rightkey == true) rightx = rightx+5; 
-  }// else {
+ // }// else {
     //if (ballx > 400) {
      // if (bally>righty) righty = righty+5;
      // if (bally<righty) righty=righty-5;
