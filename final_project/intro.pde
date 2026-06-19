@@ -1,15 +1,15 @@
 void intro () {
   theme.play();
   
-  background (255,231,209);
+  background (201,228,255);
   fill(255);
   tactileRect (275,450,250,125);
   rect(275,450,250,125);
-  textSize(130);
+  textSize(57);
   fill(0);
   text ("DODGE BALL", 60,330);
-  textSize(80);
-  text("START",295,540);
+  textSize(34);
+  text("START",295,525);
 }
 
 void introClicks() {

@@ -9,23 +9,24 @@ void reset () {
   rightd = 100; 
   
   //initialize balls 
-  n = 10; 
+  n = 7; 
   ballx = new float [n];
   bally = new float [n];
   speed = new float [n];
   
-  for (int i=0 ; i<n ; i++) {
+  
+//  for (int i=0 ; i<n ; i++) {
+  //  ballx[i] = random(width);
+    //bally[i] = random(-500,0);
+    //speed[i] = random(3,7);
+  //}
+  int i = 0;
+  while (i<n) {
     ballx[i] = random(width);
     bally[i] = random(-500,0);
-    speed[i] = random(3,7);
+    speed [i] = random(3,7);
+    i=i+1;
   }
- // int i = 0;
-  //while (i<n) {
-    //ballx[i] = random(width);
-    //bally[i] = random(-500,0);
-    //speed [i] = random(3,7);
-    //i++;
- 
 
   //ballx = width/2;
   //bally = height/2;

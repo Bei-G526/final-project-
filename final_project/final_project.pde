@@ -46,7 +46,7 @@ void setup () {
   rightd = 100; 
   
   //initialize balls 
-  n = 5; 
+  n = 7; 
   ballx = new float [n];
   bally = new float [n];
   speed = new float [n];
@@ -61,7 +61,7 @@ void setup () {
   while (i<n) {
     ballx[i] = random(width);
     bally[i] = random(-500,0);
-    speed [i] = random(3,7);
+    speed [i] = random(3,10);
     i=i+1;
   }
 
@@ -76,6 +76,11 @@ void setup () {
   
   // initialize keyboards 
   akey = dkey = leftkey = rightkey = false;
+  
+  // word font 
+  PFont myFont = loadFont("GoudyStout-48.vlw");
+  textFont(myFont);
+
   
     // minim
   minim = new Minim(this);
